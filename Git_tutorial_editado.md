@@ -1,186 +1,145 @@
-Iniciar um repertório: Navegue até a pasta do seu projeto no terminal e execute:
+# 🧠 Tutorial Git Básico
+
+## 🚀 Iniciar um Repositório
+
+```bash
 git init
+```
 
-*****
+## 👤 Configurar Usuário
 
-Configurar usuário:
+```bash
 git config --global user.name "Seu nome"
 git config --global user.email "seu.email@exemplo.com"
+```
 
-Adicionar arquivos:
+## 📦 Adicionar Arquivos
+
+```bash
 git add .
+```
 
-*****
+## ✅ Criar o Primeiro Commit
 
-Criar o primeiro commit:
-git commit -m "Commit Inicial"Criar o primeiro commit:
+```bash
 git commit -m "Commit Inicial"
+```
 
-*****
+## 🌐 Conectar Repositório Remoto (Opcional)
 
-Conectar repertorio remoto (opcional):
+```bash
 git remote add origin https://github.com/seu-usuario/seu-repositorio.git
 git push -u origin main
+```
 
-*****
+---
 
-Branch ( ou ramificação) é uma linha independente de desenvolvimento que permite trabalhar em recursos, correções, ou experimentações sem afetar o código principal.
-Principais características de uma branch no Git:
-Desenvolvimento de vários recursos.
-Isola as mudanças (ramificações) até que estejam prontas para serem incorporadas ao código principal.
-Vários devs podem trabalhar simultaneamente no projeto.
-A branch principal geralmente é chamada de “master” ou “main”
-As alterações quando prontas, podem ser mescladas (merged) à branch principal.
-# Criar uma nova branch
-git branch nome-da-branch
+## 🌿 Branch (Ramificação)
 
-# Mudar para uma branch
-git checkout nome-da-branch
-# ou
-git switch nome-da-branch
+Uma branch é uma linha independente de desenvolvimento. Permite trabalhar em novas funcionalidades sem afetar o código principal.
 
-# Criar e mudar para uma nova branch
-git checkout -b nome-da-branch
+### Principais comandos:
 
-# Listar todas as branches
-git branch
+```bash
+git branch nome-da-branch             # Criar nova branch
+git checkout nome-da-branch          # Mudar para branch existente
+git switch nome-da-branch            # Alternativa ao checkout
+git checkout -b nome-da-branch       # Criar e mudar para nova branch
+git branch                           # Listar todas as branches
+git merge nome-da-branch             # Mesclar branch à atual
+```
 
-# Mesclar uma branch à branch atual
-git merge nome-da-branch
+---
 
-*****
+## 📌 Commit
 
-Commit
+Um commit registra modificações feitas nos arquivos e cria um ponto na história do projeto.
 
-Ele registra as modificações feitas nos arquivos, criando um **ponto na história do projeto** que pode ser recuperado posteriormente.
+### Comandos úteis:
 
-### **Características de um commit:**
+```bash
+git commit -m "Descrição das alterações"   # Criar commit
+git status                                 # Ver status das alterações
+git add nomedoarquivo.html                 # Adicionar arquivo específico
+git log                                    # Histórico completo
+git log --oneline                          # Histórico resumido
+git diff                                   # Ver diferenças
+git restore                                # Restaurar alterações não salvas
+git commit --amend                         # Alterar último commit
+git reset --soft HEAD~1                    # Desfazer último commit (mantendo alterações)
+git reset --hard HEAD~1                    # Desfazer commit e alterações
+git commit --amend -m "nova mensagem"      # Editar nome do último commit
+```
 
-1. **Registro de alterações** – Armazena as mudanças desde o último commit.
-2. **Mensagem descritiva** – Deve incluir uma mensagem clara explicando o que foi alterado (ex.: **`git commit -m "Corrige bug no login"`**).
-3. **Identificador único** – Cada commit tem um **hash** (ex.: **`a1b2c3d`**), que permite referenciá-lo.
-Funções úteis para manusear o commit:
-Criar commit:
-git commit -m "descrição"
-​
-Status das alterações:
-git status
-​
-Salvar um arquivo específico no commit:
-git add nomedoarquivo.html
-​
-Visualizar o histórico dos commit:
-git log
-​
-Histórico de commits (lista resumida):
-git log --oneline
-​
-Ver as diferenças entre as alterações:
-git diff
-​
-Remover a última alteração não salva no commit:
-git restore
-​
-Alterar o Último Commit (sem criar um novo):
-git commit --amend
-​
-Desfazer um Commit (Mantendo as Alterações):
-git reset --soft HEAD~1
-​
-Desfazer Commit e Alterações (Cuidado!):
-git reset --hard HEAD~1
+---
 
-​
-Editar nome do último commit (mais simples):
-git commit --amend -m "nova mensagem do commit"
-​
-Editar a mensagem do commit no editor padrão:
-git commit --amend
+## 📤 Enviar Commit para o Remoto
 
-*****
+```bash
+git push origin nome-da-branch         # Enviar commits
+git push -u origin nome-do-branch      # Definir upstream (primeira vez)
+git push --force                       # Enviar forçadamente
+git push --force-with-lease            # Alternativa mais segura
+```
 
-Enviar Commit Para o Remoto:
-Enviar commits para o branch atual no remoto:
-git push origin nome-da-branch
-​
-Enviar e definir o branch remoto como upstream (apenas na primeira vez):
-git push -u origin nome-do-branch  
-​
-Enviar Forçadamente:
-git push --force
-​
-ou
-git push --force-winth/lease
-​
-Verificar Antes de Enviar:
-git remote -v           # Lista repositórios remotos  
-git status              # Mostra se seu branch está à frente do remoto  
-git log --oneline       # Confirma quais commits serão enviados  
+### Verificações antes de enviar:
 
-*****
+```bash
+git remote -v           # Lista repositórios remotos
+git status              # Mostra se seu branch está à frente do remoto
+git log --oneline       # Confirma quais commits serão enviados
+```
 
-Fluxo Completo Típico:
-git add .                        # Adiciona alterações  
-git commit -m "Mensagem clara"   # Cria o commit  
-git pull origin main             # Atualiza local com o remoto (evita conflitos)  
-git push origin main             # Envia para o remoto  
+---
 
-*****
+## 🔁 Fluxo Completo Típico
 
-1. Erro: "non-fast-forward"
-- Significa que o remoto tem commits que você não possui localmente.
-- Solução:
-git pull origin nome-do-branch   # Puxa as alterações remotas primeiro  
-git push origin nome-do-branch   # Tenta novamente  
+```bash
+git add .
+git commit -m "Mensagem clara"
+git pull origin main
+git push origin main
+```
 
-*****
+---
 
-### Uso do Repositório
+## ⚠️ Erro: "non-fast-forward"
 
-O repositório é basicamente a **caixa-forte do seu código** — um lugar onde seu projeto fica guardado, com histórico de alterações, pronto para ser baixado, atualizado e compartilhado.
+Esse erro ocorre quando o remoto tem commits que você não possui localmente.
 
-- **Conectar Repositório remoto:**
-git remote add origin https://github.com/seu-usuario/seu-repositorio.git      #Define o repositório
-git push -u origin main                                                       #Define a branch usada (main)
+### Solução:
 
-*****
+```bash
+git pull origin nome-do-branch
+git push origin nome-do-branch
+```
 
-Verificar Branch Definida:
-Verificar o upstream da branch atual
-git branch -vv
-​
-Ver detalhes do repositório remoto
-git remote show origin
-​
-Comando direto para a upstream atual
-git rev-parse --abbrev-ref
-​
-Remover Branch Definida:
-Remover upstream de uma branch específica
-git branch --unset-upstream
-​
-Verificar se foi removido
-git branch -vv
-​
-Caso queira remover o remote completamente
-git remote remove origin
-​
-Mudar o Repositório Remoto:
-Verifique o repositório remoto atual
-git remote -v
-​
-Renomeie ou remova o remote atual
-Renomear:
-git remote rename origin antigo-origin  # Renomeia o atual para "antigo-origin"
-​
-Remover completamente:
-git remote remove origin  # Deleta a referência ao repositório antigo
-​
-Adicione o novo repositório
+---
+
+## 🔐 Uso do Repositório
+
+```bash
+git remote add origin https://github.com/seu-usuario/seu-repositorio.git
+git push -u origin main
+```
+
+---
+
+## 🔍 Verificações e Alterações de Remoto
+
+```bash
+git branch -vv                   # Verificar upstream da branch atual
+git remote show origin          # Ver detalhes do repositório remoto
+git rev-parse --abbrev-ref HEAD # Ver nome da branch atual
+```
+
+### Remover ou alterar remoto:
+
+```bash
+git branch --unset-upstream                     # Remover upstream
+git remote remove origin                        # Remover completamente
+git remote rename origin antigo-origin          # Renomear remoto
 git remote add origin https://github.com/usuario/novo-repositorio.git
-​
-Defina o upstream
-git push -u origin main  # Ou outro nome de branch
-​
-Verifique as alterações
-git remote -v
+git push -u origin main                         # Definir novo upstream
+git remote -v                                   # Verificar alterações
+```

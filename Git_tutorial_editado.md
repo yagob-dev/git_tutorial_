@@ -3,33 +3,35 @@
 ## 🚀 Iniciar um Repositório
 
 ```bash
-git init
+git init      # Inicia um novo repositório Git na pasta atual.
 ```
 
 ## 👤 Configurar Usuário
 
 ```bash
-git config --global user.name "Seu nome"
-git config --global user.email "seu.email@exemplo.com"
+git config --global user.name "Seu nome"                # Define o nome que aparecerá nos seus commits
+
+git config --global user.email "seu.email@exemplo.com"  # Define o e-mail que será associado aos seus commits
 ```
 
 ## 📦 Adicionar Arquivos
 
 ```bash
-git add .
+git add .    # Adiciona TODOS os arquivos modificados e novos à área de preparação.
 ```
 
 ## ✅ Criar o Primeiro Commit
 
 ```bash
-git commit -m "Commit Inicial"
+git commit -m "Sua mensagem de commit aqui"    # Salva as alterações que estão na área de preparação com uma mensagem descritiva.
 ```
 
 ## 🌐 Conectar Repositório Remoto (Opcional)
 
 ```bash
-git remote add origin https://github.com/seu-usuario/seu-repositorio.git
-git push -u origin main
+git remote add origin https://github.com/seu-usuario/seu-repositorio.git   # Conecta seu repositório local a um repositório remoto (geralmente chamado de "origin").
+git push -u origin main                                  # Define a branch remota como o destino padrão para a sua branch atual (necessário apenas na primeira vez).
+
 ```
 
 ---
@@ -41,7 +43,7 @@ Uma branch é uma linha independente de desenvolvimento. Permite trabalhar em no
 ### Principais comandos:
 
 ```bash
-git branch nome-da-branch             # Criar nova branch
+git branch nome-da-branch            # Criar nova branch
 git checkout nome-da-branch          # Mudar para branch existente
 git switch nome-da-branch            # Alternativa ao checkout
 git checkout -b nome-da-branch       # Criar e mudar para nova branch
@@ -95,10 +97,10 @@ git log --oneline       # Confirma quais commits serão enviados
 ## 🔁 Fluxo Completo Típico
 
 ```bash
-git add .
-git commit -m "Mensagem clara"
-git pull origin main
-git push origin main
+git add .                         # 1. Adiciona suas alterações para a área de preparação.
+git commit -m "Mensagem clara"    # 2. Salva as alterações com uma mensagem clara.
+git pull origin main              # 3. Baixa as atualizações do remoto para evitar conflitos.
+git push origin main              # 4. Envia seus commits para o repositório remoto.
 ```
 
 ---
@@ -110,8 +112,9 @@ Esse erro ocorre quando o remoto tem commits que você não possui localmente.
 ### Solução:
 
 ```bash
-git pull origin nome-do-branch
-git push origin nome-do-branch
+git pull origin nome-do-branch   # 1. Baixe e mescle as alterações remotas.
+git push origin nome-do-branch   # 2. Agora que você está atualizado, envie suas alterações.
+
 ```
 
 ---
@@ -119,8 +122,8 @@ git push origin nome-do-branch
 ## 🔐 Uso do Repositório
 
 ```bash
-git remote add origin https://github.com/seu-usuario/seu-repositorio.git
-git push -u origin main
+git remote add origin https://github.com/seu-usuario/seu-repositorio.git   # Conecta seu repositório local a um repositório remoto (geralmente chamado de "origin").
+git push -u origin main                                  # Define a branch remota como o destino padrão para a sua branch atual (necessário apenas na primeira vez).  
 ```
 
 ---
@@ -128,9 +131,9 @@ git push -u origin main
 ## 🔍 Verificações e Alterações de Remoto
 
 ```bash
-git branch -vv                   # Verificar upstream da branch atual
-git remote show origin          # Ver detalhes do repositório remoto
-git rev-parse --abbrev-ref HEAD # Ver nome da branch atual
+git branch -vv                    # Verificar upstream da branch atual
+git remote show origin            # Ver detalhes do repositório remoto
+git rev-parse --abbrev-ref HEAD   # Ver nome da branch atual
 ```
 
 ### Remover ou alterar remoto:
